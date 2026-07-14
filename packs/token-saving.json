@@ -1,0 +1,42 @@
+{
+    "_type": "RegexStudioPack",
+    "version": 1,
+    "id": "token-saving",
+    "name": { "en": "Token saving", "ru": "Экономия токенов" },
+    "desc": { "en": "promptOnly scripts: the chat display stays intact, but the prompt sent to the model gets trimmed.", "ru": "promptOnly-скрипты: в чате всё остаётся как было, а промпт для модели худеет." },
+    "author": "XaYS-101",
+    "templates": [
+        {
+            "key": "emoji_prompt", "group": "token", "tags": ["emoji", "prompt"],
+            "name": { "en": "Emoji out of the prompt", "ru": "Эмодзи не в промпт" },
+            "desc": { "en": "Emoji stay visible in chat but are stripped from the prompt sent to the model.", "ru": "Эмодзи остаются в чате, но вырезаются из промпта, уходящего модели." },
+            "findRegex": "/[\\p{Extended_Pictographic}\\p{Emoji_Modifier}\\u200D\\uFE0F]/gu",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"], "promptOnly": true
+        },
+        {
+            "key": "status_prompt", "group": "token", "tags": ["panel", "prompt"],
+            "name": { "en": "Old ```status out of the prompt", "ru": "Старые ```status не в промпт" },
+            "desc": { "en": "Cuts ```status blocks from older messages in the prompt; the newest message keeps its block. Saves tokens.", "ru": "Вырезает блоки ```status из старых сообщений в промпте; в последнем сообщении блок остаётся. Экономит токены." },
+            "findRegex": "/```status\\s*\\n[\\s\\S]*?```\\s*/gi",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"], "promptOnly": true, "minDepth": 1
+        },
+        {
+            "key": "sms_letter_prompt", "group": "token", "tags": ["panel", "prompt"],
+            "name": { "en": "Old ```sms/```letter out of the prompt", "ru": "Старые ```sms/```letter не в промпт" },
+            "desc": { "en": "Cuts ```sms and ```letter blocks from older prompt messages; the newest message keeps them.", "ru": "Вырезает блоки ```sms и ```letter из старых сообщений промпта; последнее сообщение не трогает." },
+            "findRegex": "/```(?:sms|letter)\\s*\\n[\\s\\S]*?```\\s*/gi",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"], "promptOnly": true, "minDepth": 1
+        },
+        {
+            "key": "think_prompt", "group": "token", "tags": ["reasoning", "prompt"],
+            "name": { "en": "<think> out of the prompt", "ru": "<think> не в промпт" },
+            "desc": { "en": "Reasoning blocks stay visible in chat but never reach the prompt.", "ru": "Блоки размышлений остаются видны в чате, но не попадают в промпт." },
+            "findRegex": "/<think(?:ing)?>[\\s\\S]*?<\\/think(?:ing)?>\\s*/gi",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"], "promptOnly": true
+        }
+    ]
+}

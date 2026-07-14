@@ -1,0 +1,146 @@
+{
+    "_type": "RegexStudioPack",
+    "version": 1,
+    "id": "core-cleanup",
+    "name": { "en": "Core cleanup", "ru": "Базовая чистка" },
+    "desc": { "en": "Everyday cleanup of AI output: OOC, HTML, reasoning leftovers, whitespace and typography noise.", "ru": "Повседневная чистка ответов ИИ: OOC, HTML, остатки размышлений, пробельный и типографский мусор." },
+    "author": "XaYS-101",
+    "templates": [
+        {
+            "key": "ooc", "group": "cleanup", "tags": ["ooc"],
+            "name": { "en": "Cut OOC comments (OOC: …)", "ru": "Вырезать OOC-комментарии (OOC: …)" },
+            "desc": { "en": "Removes (OOC: …) asides from messages — Latin and Cyrillic, any case.", "ru": "Убирает вставки (OOC: …) из сообщений — латиница и кириллица, любой регистр." },
+            "findRegex": "/\\s*\\(\\s*(?:OOC|ООС)\\s*:[^)]*\\)/gi",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT", "USER_INPUT"]
+        },
+        {
+            "key": "html", "group": "cleanup", "tags": ["html"],
+            "name": { "en": "Strip all HTML", "ru": "Вырезать весь HTML" },
+            "desc": { "en": "Deletes every HTML tag and comment; stray < signs are kept intact.", "ru": "Удаляет все HTML-теги и комментарии; одиночные знаки < не трогает." },
+            "findRegex": "/<\\/?[a-zA-Z][^>]*>|<!--[\\s\\S]*?-->/g",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "think", "group": "cleanup", "tags": ["reasoning"],
+            "name": { "en": "Cut <think> blocks", "ru": "Вырезать блоки <think>" },
+            "desc": { "en": "Cuts <think>/<thinking> reasoning blocks some models leak into replies.", "ru": "Вырезает блоки <think>/<thinking>, которые модели иногда оставляют в ответе." },
+            "findRegex": "/<think(?:ing)?>[\\s\\S]*?<\\/think(?:ing)?>\\s*/gi",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "blank", "group": "cleanup", "tags": ["whitespace"],
+            "name": { "en": "Collapse blank lines", "ru": "Схлопнуть пустые строки" },
+            "desc": { "en": "Collapses 3+ consecutive line breaks into a single empty line.", "ru": "Схлопывает 3+ переводов строки подряд в одну пустую строку." },
+            "findRegex": "/\\n{3,}/g",
+            "replaceString": "\n\n",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "quotes", "group": "cleanup", "tags": ["typography"],
+            "name": { "en": "Straighten double quotes", "ru": "Прямые двойные кавычки" },
+            "desc": { "en": "Replaces curly double quotes (“ ” „) with straight ones.", "ru": "Заменяет «умные» двойные кавычки (“ ” „) на прямые." },
+            "findRegex": "/[“”„]/g",
+            "replaceString": "\"",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "quotes_single", "group": "cleanup", "tags": ["typography"],
+            "name": { "en": "Straighten single quotes", "ru": "Прямые одинарные кавычки" },
+            "desc": { "en": "Replaces curly single quotes and apostrophes (‘ ’ ‚) with straight ones.", "ru": "Заменяет «умные» одинарные кавычки и апострофы (‘ ’ ‚) на прямые." },
+            "findRegex": "/[‘’‚]/g",
+            "replaceString": "'",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "spaces", "group": "cleanup", "tags": ["whitespace"],
+            "name": { "en": "Collapse double spaces", "ru": "Убрать двойные пробелы" },
+            "desc": { "en": "Collapses runs of spaces inside a line to one; indentation is preserved.", "ru": "Сжимает подряд идущие пробелы внутри строки до одного; отступы не трогает." },
+            "findRegex": "/(?<=\\S) {2,}(?=\\S)/g",
+            "replaceString": " ",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "trail_ws", "group": "cleanup", "tags": ["whitespace"],
+            "name": { "en": "Trim line-end whitespace", "ru": "Убрать пробелы в конце строк" },
+            "desc": { "en": "Trims trailing spaces and tabs at line ends.", "ru": "Убирает пробелы и табы в конце строк." },
+            "findRegex": "/[ \\t]+$/gm",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "asterisks", "group": "cleanup", "tags": ["markdown"],
+            "name": { "en": "Remove all asterisks", "ru": "Убрать все звёздочки" },
+            "desc": { "en": "Deletes all asterisks — removes *actions* and **bold** markup entirely.", "ru": "Удаляет все звёздочки — полностью снимает разметку *действий* и **жирного**." },
+            "findRegex": "/\\*+/g",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "headers", "group": "cleanup", "tags": ["markdown"],
+            "name": { "en": "Remove markdown headers", "ru": "Убрать markdown-заголовки" },
+            "desc": { "en": "Strips markdown # header markers at line starts.", "ru": "Убирает маркеры заголовков # в начале строк." },
+            "findRegex": "/^#{1,6}\\s+/gm",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "fences", "group": "cleanup", "tags": ["markdown"],
+            "name": { "en": "Unwrap code fences", "ru": "Распаковать кодовые блоки" },
+            "desc": { "en": "Unwraps ``` code fences, keeping their content.", "ru": "Снимает обёртку ``` кодовых блоков, оставляя содержимое." },
+            "findRegex": "/```[a-zA-Z0-9]*\\n?([\\s\\S]*?)```/g",
+            "replaceString": "$1",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "dots", "group": "cleanup", "tags": ["typography"],
+            "name": { "en": "Normalize ellipses", "ru": "Нормализовать многоточия" },
+            "desc": { "en": "Normalizes 4+ dots in a row to a three-dot ellipsis.", "ru": "Приводит 4 и более точек подряд к обычному троеточию." },
+            "findRegex": "/\\.{4,}/g",
+            "replaceString": "...",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "emoji", "group": "cleanup", "tags": ["emoji"],
+            "name": { "en": "Remove emoji", "ru": "Убрать эмодзи" },
+            "desc": { "en": "Deletes emoji and pictographs from messages.", "ru": "Удаляет эмодзи и пиктограммы из сообщений." },
+            "findRegex": "/[\\p{Extended_Pictographic}\\p{Emoji_Modifier}\\u200D\\uFE0F]/gu",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "mdlinks", "group": "cleanup", "tags": ["markdown", "links"],
+            "name": { "en": "Markdown links → plain text", "ru": "Markdown-ссылки → просто текст" },
+            "desc": { "en": "Turns [link text](url) into just the link text.", "ru": "Превращает [текст ссылки](url) в просто текст ссылки." },
+            "findRegex": "/\\[([^\\]\\n]+)\\]\\((?:[^()\\s]+)\\)/g",
+            "replaceString": "$1",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "punct", "group": "cleanup", "tags": ["typography"],
+            "name": { "en": "Collapse repeated punctuation", "ru": "Схлопнуть повторную пунктуацию" },
+            "desc": { "en": "\"!!!\" and \"???\" become a single mark.", "ru": "«!!!» и «???» превращаются в одиночный знак." },
+            "findRegex": "/([!?])\\1{2,}/g",
+            "replaceString": "$1",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "zerowidth", "group": "cleanup", "tags": ["unicode"],
+            "name": { "en": "Strip zero-width characters", "ru": "Убрать невидимые символы" },
+            "desc": { "en": "Removes zero-width spaces/joiners and BOM characters that break copy-paste.", "ru": "Удаляет символы нулевой ширины и BOM, которые ломают копипасту." },
+            "findRegex": "/[\\u200B\\u200C\\uFEFF\\u2060]/g",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "nbsp", "group": "cleanup", "tags": ["unicode", "whitespace"],
+            "name": { "en": "Non-breaking spaces → spaces", "ru": "Неразрывные пробелы → обычные" },
+            "desc": { "en": "Replaces non-breaking spaces with regular ones.", "ru": "Заменяет неразрывные пробелы на обычные." },
+            "findRegex": "/\\u00A0/g",
+            "replaceString": " ",
+            "placement": ["AI_OUTPUT"]
+        }
+    ]
+}

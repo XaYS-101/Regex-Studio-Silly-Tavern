@@ -1,0 +1,35 @@
+{
+    "_type": "RegexStudioPack",
+    "version": 1,
+    "id": "formatting",
+    "name": { "en": "Formatting", "ru": "Форматирование" },
+    "desc": { "en": "Typography and formatting fixes for the text itself.", "ru": "Типографика и правки форматирования самого текста." },
+    "author": "XaYS-101",
+    "templates": [
+        {
+            "key": "charname", "group": "formatting", "tags": ["name", "macro"],
+            "name": { "en": "Cut “{{char}}:” prefix", "ru": "Срезать префикс «{{char}}:»" },
+            "desc": { "en": "Cuts a leading “Name:” prefix; the {{char}} macro substitutes the current character.", "ru": "Срезает префикс «Имя:» в начале строк; макрос {{char}} подставляет текущего персонажа." },
+            "findRegex": "/^\\s*{{char}}\\s*:\\s*/gm",
+            "replaceString": "",
+            "placement": ["AI_OUTPUT"],
+            "substitute": "ESCAPED"
+        },
+        {
+            "key": "ru_quotes", "group": "formatting", "tags": ["typography", "russian"],
+            "name": { "en": "Guillemets « » for dialogue", "ru": "Кавычки-«ёлочки» в диалогах" },
+            "desc": { "en": "Turns \"straight quotes\" into «guillemets» (Russian typography).", "ru": "Превращает \"прямые кавычки\" в «ёлочки» (русская типографика)." },
+            "findRegex": "/\"([^\"\\n]+)\"/g",
+            "replaceString": "«$1»",
+            "placement": ["AI_OUTPUT"]
+        },
+        {
+            "key": "emdash", "group": "formatting", "tags": ["typography"],
+            "name": { "en": "Em dash from --", "ru": "Тире вместо --" },
+            "desc": { "en": "Replaces a standalone double hyphen -- with an em dash —.", "ru": "Заменяет одиночный двойной дефис -- на тире —." },
+            "findRegex": "/(?<!-)--(?!-)/g",
+            "replaceString": "—",
+            "placement": ["AI_OUTPUT"]
+        }
+    ]
+}

@@ -1,0 +1,122 @@
+{
+    "_type": "RegexStudioPack",
+    "version": 1,
+    "id": "immersive-visuals",
+    "name": { "en": "Immersive visuals", "ru": "Атмосферное оформление" },
+    "desc": { "en": "Display-only styling for narrative atmosphere: scene info, letters, phones, thoughts and whispers.", "ru": "Оформление повествования только при отображении: сцены, письма, телефон, мысли и шёпот." },
+    "author": "XaYS-101",
+    "templates": [
+        {
+            "key": "weather", "group": "visual", "tags": ["scene"],
+            "name": { "en": "“Weather:” in a frame", "ru": "«Погода:» в рамке" },
+            "desc": { "en": "A “Weather: …” line becomes a framed box with 🌤️.", "ru": "Строка «Weather:/Погода: …» превращается в рамку с 🌤️." },
+            "findRegex": "/^\\s*(?:weather|погода)\\s*:\\s*(.+)$/gim",
+            "replaceString": "<div style=\"border:1px solid var(--SmartThemeBorderColor);border-left:3px solid var(--SmartThemeQuoteColor);border-radius:8px;padding:6px 12px;margin:6px 0;background-color:var(--SmartThemeBlurTintColor);\">🌤️ <b>$1</b></div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "location", "group": "visual", "tags": ["scene"],
+            "name": { "en": "“Location:” in a frame", "ru": "«Локация:» в рамке" },
+            "desc": { "en": "A “Location: …” line becomes a framed box with 📍.", "ru": "Строка «Location:/Локация:/Место: …» превращается в рамку с 📍." },
+            "findRegex": "/^\\s*(?:location|локация|место)\\s*:\\s*(.+)$/gim",
+            "replaceString": "<div style=\"border:1px solid var(--SmartThemeBorderColor);border-left:3px solid var(--SmartThemeQuoteColor);border-radius:8px;padding:6px 12px;margin:6px 0;background-color:var(--SmartThemeBlurTintColor);\">📍 <b>$1</b></div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "time", "group": "visual", "tags": ["scene"],
+            "name": { "en": "“Time:” in a frame", "ru": "«Время:» в рамке" },
+            "desc": { "en": "A “Time: …” / “Date: …” line becomes a framed box with 🕒.", "ru": "Строка «Time:/Время:/Дата: …» превращается в рамку с 🕒." },
+            "findRegex": "/^\\s*(?:time|время|дата)\\s*:\\s*(.+)$/gim",
+            "replaceString": "<div style=\"border:1px solid var(--SmartThemeBorderColor);border-left:3px solid var(--SmartThemeQuoteColor);border-radius:8px;padding:6px 12px;margin:6px 0;background-color:var(--SmartThemeBlurTintColor);\">🕒 <b>$1</b></div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "scene", "group": "visual", "tags": ["scene"],
+            "name": { "en": "“Scene:” banner", "ru": "Баннер «Сцена:»" },
+            "desc": { "en": "A “Scene: …” line becomes a framed scene header with 🎬.", "ru": "Строка «Scene:/Сцена: …» превращается в рамку-заголовок сцены с 🎬." },
+            "findRegex": "/^\\s*(?:scene|сцена)\\s*:\\s*(.+)$/gim",
+            "replaceString": "<div style=\"border:1px solid var(--SmartThemeBorderColor);border-left:3px solid var(--SmartThemeQuoteColor);border-radius:8px;padding:6px 12px;margin:6px 0;background-color:var(--SmartThemeBlurTintColor);\">🎬 <b>$1</b></div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "mood", "group": "visual", "tags": ["scene"],
+            "name": { "en": "“Mood:” as a pill", "ru": "«Настроение:» плашкой" },
+            "desc": { "en": "A “Mood: …” line becomes a compact pill with 💭.", "ru": "Строка «Mood:/Настроение:/Эмоция: …» превращается в компактную плашку с 💭." },
+            "findRegex": "/^\\s*(?:mood|настроение|эмоция)\\s*:\\s*(.+)$/gim",
+            "replaceString": "<span style=\"display:inline-block;border:1px solid var(--SmartThemeBorderColor);border-radius:999px;padding:1px 10px;margin:2px 6px 2px 0;background-color:var(--SmartThemeBlurTintColor);\">💭 $1</span>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "music", "group": "visual", "tags": ["scene"],
+            "name": { "en": "“Music:” as a 🎵 line", "ru": "«Музыка:» строкой с 🎵" },
+            "desc": { "en": "A “Music: …” line becomes an italic 🎵 line.", "ru": "Строка «Music:/Музыка: …» превращается в курсивную строку с 🎵." },
+            "findRegex": "/^\\s*(?:music|музыка)\\s*:\\s*(.+)$/gim",
+            "replaceString": "<span style=\"font-style:italic;opacity:.85;\">🎵 $1</span>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "sms", "group": "visual", "tags": ["phone"],
+            "name": { "en": "```sms as a phone bubble", "ru": "```sms пузырём сообщения" },
+            "desc": { "en": "A ```sms code block renders as a phone message bubble.", "ru": "Кодовый блок ```sms отображается пузырём телефонного сообщения." },
+            "findRegex": "/```sms\\s*\\n([\\s\\S]*?)\\n?```/gi",
+            "replaceString": "<div style=\"display:inline-block;border:1px solid var(--SmartThemeBorderColor);border-radius:14px;padding:8px 12px;margin:6px 0;max-width:75%;background-color:var(--SmartThemeBlurTintColor);white-space:pre-wrap;\">📱 $1</div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "letter", "group": "visual", "tags": ["letter"],
+            "name": { "en": "```letter as a note", "ru": "```letter листом письма" },
+            "desc": { "en": "A ```letter code block renders as an italic letter/note sheet.", "ru": "Кодовый блок ```letter отображается «листом письма» с курсивом." },
+            "findRegex": "/```letter\\s*\\n([\\s\\S]*?)\\n?```/gi",
+            "replaceString": "<div style=\"font-style:italic;border:1px solid var(--SmartThemeBorderColor);border-radius:4px;padding:10px 14px;margin:6px 0;background-color:var(--SmartThemeBlurTintColor);white-space:pre-wrap;\">✉️\n$1</div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "thought", "group": "visual", "tags": ["inner"],
+            "name": { "en": "%%thoughts%% faded", "ru": "%%мысли%% приглушённо" },
+            "desc": { "en": "Text wrapped in %%…%% shows as a faded italic inner thought.", "ru": "Текст в %%…%% показывается приглушённой курсивной «мыслью»." },
+            "findRegex": "/%%([\\s\\S]+?)%%/g",
+            "replaceString": "<span style=\"opacity:.65;font-style:italic;\">💭 $1</span>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "whisper", "group": "visual", "tags": ["inner"],
+            "name": { "en": "((whisper)) small text", "ru": "((шёпот)) мелким текстом" },
+            "desc": { "en": "Text wrapped in ((…)) shows small and faded, like a whisper.", "ru": "Текст в ((…)) показывается мелким и приглушённым, как шёпот." },
+            "findRegex": "/\\(\\(([\\s\\S]+?)\\)\\)/g",
+            "replaceString": "<span style=\"opacity:.6;font-size:.9em;\">$1</span>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "narrator", "group": "visual", "tags": ["inner"],
+            "name": { "en": "@@narrator aside@@", "ru": "@@реплика за кадром@@" },
+            "desc": { "en": "Text wrapped in @@…@@ renders as a centered italic aside.", "ru": "Текст в @@…@@ рисуется центрированной курсивной ремаркой." },
+            "findRegex": "/@@([\\s\\S]+?)@@/g",
+            "replaceString": "<div style=\"text-align:center;opacity:.8;font-style:italic;margin:6px 0;\">$1</div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "spoiler", "group": "visual", "tags": ["spoiler"],
+            "name": { "en": "||spoiler|| collapsible", "ru": "||спойлер|| раскрывашкой" },
+            "desc": { "en": "||text|| becomes a click-to-reveal collapsible.", "ru": "||текст|| превращается в раскрывашку по клику." },
+            "findRegex": "/\\|\\|([\\s\\S]+?)\\|\\|/g",
+            "replaceString": "<details><summary>Spoiler</summary>$1</details>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "divider", "group": "visual", "tags": ["scene"],
+            "name": { "en": "Fancy scene divider", "ru": "Красивый разделитель сцен" },
+            "desc": { "en": "A line of *** or ---- renders as a neat theme-colored divider.", "ru": "Строка из *** или ---- рисуется аккуратным разделителем в цветах темы." },
+            "findRegex": "/^\\s*(?:\\*{3,}|-{4,})\\s*$/gm",
+            "replaceString": "<hr style=\"border:none;border-top:2px solid var(--SmartThemeQuoteColor);opacity:.5;margin:12px 15%;\">",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "chapter", "group": "visual", "tags": ["scene"],
+            "name": { "en": "“Chapter” header", "ru": "Заголовок «Глава»" },
+            "desc": { "en": "A “Chapter …” line renders as a big header with an underline.", "ru": "Строка «Chapter/Глава …» рисуется крупным заголовком с подчёркиванием." },
+            "findRegex": "/^\\s*((?:chapter|глава)\\s+.+)$/gim",
+            "replaceString": "<div style=\"font-size:1.15em;font-weight:700;border-bottom:2px solid var(--SmartThemeQuoteColor);padding-bottom:4px;margin:10px 0 6px;\">$1</div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        }
+    ]
+}

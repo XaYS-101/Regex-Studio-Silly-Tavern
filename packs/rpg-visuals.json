@@ -1,0 +1,90 @@
+{
+    "_type": "RegexStudioPack",
+    "version": 1,
+    "id": "rpg-visuals",
+    "name": { "en": "RPG visuals", "ru": "RPG-оформление" },
+    "desc": { "en": "Display-only styling for game mechanics: stats, rolls, inventory, quests. The stored chat text is never modified.", "ru": "Оформление игровой механики только при отображении: статы, броски, инвентарь, задания. Текст чата не меняется." },
+    "author": "XaYS-101",
+    "templates": [
+        {
+            "key": "hp", "group": "visual", "tags": ["rpg", "stats"],
+            "name": { "en": "HP as a pill", "ru": "HP/здоровье плашкой" },
+            "desc": { "en": "An “HP: 7/10” line becomes a pill with ❤️.", "ru": "Строка «HP:/ХП:/Здоровье: 7/10» превращается в плашку с ❤️." },
+            "findRegex": "/^\\s*(?:HP|ХП|здоровье)\\s*:\\s*(\\d+\\s*\\/\\s*\\d+)\\s*$/gim",
+            "replaceString": "<span style=\"display:inline-block;border:1px solid var(--SmartThemeBorderColor);border-radius:999px;padding:1px 10px;margin:2px 6px 2px 0;background-color:var(--SmartThemeBlurTintColor);\">❤️ <b>$1</b></span>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "dice", "group": "visual", "tags": ["rpg", "dice"],
+            "name": { "en": "Dice roll badge", "ru": "Бейдж броска кубика" },
+            "desc": { "en": "“roll: 17” becomes a 🎲 badge with the number.", "ru": "«roll: 17» / «бросок: 17» превращается в бейдж 🎲 с числом." },
+            "findRegex": "/(?:\\broll|бросок)\\s*:\\s*(\\d+)/gi",
+            "replaceString": "<span style=\"display:inline-block;border:1px solid var(--SmartThemeBorderColor);border-radius:999px;padding:1px 10px;margin:2px 6px 2px 0;background-color:var(--SmartThemeBlurTintColor);\">🎲 <b>$1</b></span>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "level", "group": "visual", "tags": ["rpg", "stats"],
+            "name": { "en": "Level / XP badge", "ru": "Бейдж уровня / опыта" },
+            "desc": { "en": "A “Level: …” / “XP: …” line becomes a 🆙 pill.", "ru": "Строка «Level:/Уровень:/XP:/Опыт: …» превращается в плашку с 🆙." },
+            "findRegex": "/^\\s*(?:level|lvl|xp|уровень|опыт)\\s*:\\s*(.+)$/gim",
+            "replaceString": "<span style=\"display:inline-block;border:1px solid var(--SmartThemeBorderColor);border-radius:999px;padding:1px 10px;margin:2px 6px 2px 0;background-color:var(--SmartThemeBlurTintColor);\">🆙 <b>$1</b></span>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "gold", "group": "visual", "tags": ["rpg", "money"],
+            "name": { "en": "Currency pill", "ru": "Плашка валюты" },
+            "desc": { "en": "A “Gold: …” / “Money: …” line becomes a 🪙 pill.", "ru": "Строка «Gold:/Золото:/Деньги: …» превращается в плашку с 🪙." },
+            "findRegex": "/^\\s*(?:gold|money|золото|деньги)\\s*:\\s*(.+)$/gim",
+            "replaceString": "<span style=\"display:inline-block;border:1px solid var(--SmartThemeBorderColor);border-radius:999px;padding:1px 10px;margin:2px 6px 2px 0;background-color:var(--SmartThemeBlurTintColor);\">🪙 <b>$1</b></span>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "damage", "group": "visual", "tags": ["rpg", "combat"],
+            "name": { "en": "Damage in red", "ru": "Урон красным" },
+            "desc": { "en": "“-5 HP” is tinted red wherever it appears.", "ru": "«-5 HP» подкрашивается красным, где бы ни встретилось." },
+            "findRegex": "/[-−]\\d+\\s*(?:HP|ХП)/gi",
+            "replaceString": "<span style=\"color:#e05555;font-weight:700;\">{{match}}</span>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "heal", "group": "visual", "tags": ["rpg", "combat"],
+            "name": { "en": "Healing in green", "ru": "Лечение зелёным" },
+            "desc": { "en": "“+5 HP” is tinted green wherever it appears.", "ru": "«+5 HP» подкрашивается зелёным, где бы ни встретилось." },
+            "findRegex": "/\\+\\d+\\s*(?:HP|ХП)/gi",
+            "replaceString": "<span style=\"color:#4fbf6b;font-weight:700;\">{{match}}</span>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "inventory", "group": "visual", "tags": ["rpg"],
+            "name": { "en": "“Inventory:” in a frame", "ru": "«Инвентарь:» в рамке" },
+            "desc": { "en": "An “Inventory: …” line becomes a framed box with 🎒.", "ru": "Строка «Inventory:/Инвентарь: …» превращается в рамку с 🎒." },
+            "findRegex": "/^\\s*(?:inventory|инвентарь)\\s*:\\s*(.+)$/gim",
+            "replaceString": "<div style=\"border:1px solid var(--SmartThemeBorderColor);border-left:3px solid var(--SmartThemeQuoteColor);border-radius:8px;padding:6px 12px;margin:6px 0;background-color:var(--SmartThemeBlurTintColor);\">🎒 $1</div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "quest", "group": "visual", "tags": ["rpg"],
+            "name": { "en": "“Quest:” in a frame", "ru": "«Задание:» в рамке" },
+            "desc": { "en": "A “Quest: …” / “Goal: …” line becomes a framed box with 📜.", "ru": "Строка «Quest:/Задание:/Цель: …» превращается в рамку с 📜." },
+            "findRegex": "/^\\s*(?:quest|задание|цель)\\s*:\\s*(.+)$/gim",
+            "replaceString": "<div style=\"border:1px solid var(--SmartThemeBorderColor);border-left:3px solid var(--SmartThemeQuoteColor);border-radius:8px;padding:6px 12px;margin:6px 0;background-color:var(--SmartThemeBlurTintColor);\">📜 <b>$1</b></div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "status", "group": "visual", "tags": ["rpg", "panel"],
+            "name": { "en": "```status as a panel", "ru": "Блок ```status как панель" },
+            "desc": { "en": "A ```status code block renders as a stats panel, line breaks kept.", "ru": "Кодовый блок ```status отображается панелью статов с сохранением переносов." },
+            "findRegex": "/```status\\s*\\n([\\s\\S]*?)\\n?```/gi",
+            "replaceString": "<div style=\"border:1px solid var(--SmartThemeBorderColor);border-left:3px solid var(--SmartThemeQuoteColor);border-radius:8px;padding:6px 12px;margin:6px 0;background-color:var(--SmartThemeBlurTintColor);white-space:pre-wrap;\">📊\n$1</div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        },
+        {
+            "key": "system", "group": "visual", "tags": ["rpg", "system"],
+            "name": { "en": "[System] terminal box", "ru": "[Система] терминальной плашкой" },
+            "desc": { "en": "Lines like “[System] …” render as a terminal-style monospace box.", "ru": "Строки вида «[System]/[Система] …» рисуются моноширинной «терминальной» плашкой." },
+            "findRegex": "/^\\[(?:System|Система)\\]\\s*(.+)$/gim",
+            "replaceString": "<div style=\"font-family:monospace;font-size:.95em;border:1px solid var(--SmartThemeBorderColor);border-radius:6px;padding:6px 10px;margin:6px 0;background-color:rgba(0,0,0,.25);\">🖥️ $1</div>",
+            "placement": ["AI_OUTPUT"], "markdownOnly": true, "runOnEdit": true
+        }
+    ]
+}
